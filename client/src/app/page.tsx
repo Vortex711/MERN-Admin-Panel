@@ -9,6 +9,7 @@ export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -60,16 +61,24 @@ export default function LoginPage() {
 
           <div>
             <label className="block text-gray-900">Password</label>
-
-            <input
-              type="password"
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 mt-1 
-             focus:outline-none focus:ring-2 focus:ring-blue-500 
-             text-gray-900 placeholder-gray-500"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-            />
+            <div className="relative">
+              <input
+                type={showPassword ? "text" : "password"}
+                className="w-full border border-gray-300 rounded-lg px-3 py-2 mt-1 
+               focus:outline-none focus:ring-2 focus:ring-blue-500 
+               text-gray-900 placeholder-gray-500"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                className="absolute right-3 top-1/2 transform -translate-y-1/2 text-sm text-blue-600"
+              >
+                {showPassword ? "Hide" : "View"}
+              </button>
+            </div>
           </div>
 
           {error && (
